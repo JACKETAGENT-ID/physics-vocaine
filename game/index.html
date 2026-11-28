@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Demolition Yard — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2836; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 16px; padding: 8px 14px; background: #14202c; color: #f4f6f8; border-bottom: 3px solid #f2c230; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 0.5px; white-space: nowrap; }
+  header h1 span { color: #f2c230; }
+  header .tagline { font-size: 13px; color: #9fb2c3; white-space: nowrap; }
+  #scorebox { margin-left: auto; display: flex; gap: 18px; align-items: center; font-size: 14px; white-space: nowrap; }
+  #scorebox .score-row { display: flex; gap: 6px; align-items: baseline; }
+  #scorebox .score-label { color: #9fb2c3; font-size: 12px; letter-spacing: 1px; }
+  #scorebox .score-value { font-size: 24px; font-weight: 800; color: #f2c230; }
+  #scorebox .mode { color: #9fb2c3; }
+  #scorebox .mode.challenge { color: #ff8a5c; font-weight: 700; }
+  #toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: #22303c; }
+  #toolbar button { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid #4a5a68; border-radius: 8px; background: #2f4152; color: #f4f6f8; cursor: pointer; }
+  #toolbar button:hover { background: #3d5265; }
+  #toolbar button.active { background: #f2c230; color: #22303c; border-color: #f2c230; font-weight: 700; }
+  #toolbar button.danger { background: #5c2b2b; border-color: #8e3a3a; }
+  #toolbar .divider { width: 1px; height: 26px; background: #4a5a68; margin: 0 4px; }
+  #toolbar .key { opacity: 0.6; font-size: 11px; }
+  #stage { flex: 1; position: relative; min-height: 0; background: #0e1620; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #banner { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); padding: 9px 18px; border-radius: 10px; background: rgba(20, 32, 44, 0.92); color: #f4f6f8; border: 2px solid #f2c230; font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s; max-width: 90%; text-align: center; }
+  #banner.show { opacity: 1; }
+  #banner.win { border-color: #2ecc71; color: #b8f5cd; }
+  #banner.warn { border-color: #e74c3c; color: #ffd2cc; }
+  #banner.challenge { border-color: #ff8a5c; color: #ffd9c7; }
+  #hintbar { display: flex; gap: 14px; align-items: center; padding: 6px 14px; background: #14202c; color: #9fb2c3; font-size: 13px; }
+  #hint { color: #f4f6f8; }
+  #hintbar .controls { margin-left: auto; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏗️ DEMOLITION <span>YARD</span></h1>
+  <span class="tagline">Build it up. Knock it down. Score the rubble.</span>
+  <div id="scorebox" aria-live="polite"></div>
+</header>
+<div id="toolbar" role="toolbar" aria-label="Build tools and presets"></div>
+<div id="stage">
+  <canvas id="game" width="1280" height="800" aria-label="Demolition Yard: stack crates, beams and barrels, then knock them down with the wrecking ball and cannon"></canvas>
+  <div id="banner" class="banner" role="status"></div>
+</div>
+<div id="hintbar">
+  <span id="hint">Click the yard to stack a crate.</span>
+  <span class="controls">← → crane &nbsp;·&nbsp; ↑ ↓ cannon aim &nbsp;·&nbsp; Space fire &nbsp;·&nbsp; R reset &nbsp;·&nbsp; C challenge &nbsp;·&nbsp; P pause</span>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
